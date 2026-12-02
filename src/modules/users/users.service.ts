@@ -45,6 +45,11 @@ export class UsersService {
     return user;
   }
 
+  async findOneByEmail(email: string): Promise<User | null> {
+    const normalizedEmail = email.toLowerCase().trim();
+    return this.usersRepository.findOneBy({ email: normalizedEmail });
+  }
+
   async update(id: string, updateUserDto: UpdateUserDto): Promise<User> {
     const user = await this.findOneById(id);
     if (updateUserDto.username !== undefined) {
