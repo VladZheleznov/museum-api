@@ -9,6 +9,7 @@ import { GlobalExceptionFilter } from './common/filters/global-exception.filter'
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { ExhibitsModule } from './modules/exhibits/exhibits.module';
+import { ExhibitionsModule } from './modules/exhibitions/exhibitions.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { ExhibitsModule } from './modules/exhibits/exhibits.module';
     UsersModule,
     AuthModule,
     ExhibitsModule,
+    ExhibitionsModule,
   ],
   controllers: [AppController],
   providers: [

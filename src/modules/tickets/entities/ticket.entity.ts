@@ -21,11 +21,11 @@ export class Ticket {
   // @ManyToOne(() => User, (user) => user.tickets, { onDelete: 'CASCADE' })
   // user!: User;
 
-  @ManyToOne(() => Exhibition, (exhibition) => exhibition.tickets, {
-    nullable: true,
-    onDelete: 'SET NULL',
-  })
-  exhibition!: Exhibition | null;
+  // @ManyToOne(() => Exhibition, (exhibition) => exhibition.tickets, {
+  //   nullable: true,
+  //   onDelete: 'SET NULL',
+  // })
+  // exhibition!: Exhibition | null;
 
   @OneToOne(() => Review, (review) => review.ticket)
   review!: Review | null;
