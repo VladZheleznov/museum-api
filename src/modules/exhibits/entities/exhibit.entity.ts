@@ -12,7 +12,7 @@ export class Exhibit {
   @Column()
   description!: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   author!: string | null;
 
   @Column({ type: 'enum', enum: ExhibitCollection })
