@@ -1,5 +1,4 @@
-import { ExhibitCollection } from 'src/common/enums/exhibit.enum';
-import { ExhibitionLocation } from 'src/common/enums/exhibition-location.enum';
+import { ExhibitCollection, ExhibitLocation } from 'src/common/enums/exhibit.enum';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity('exhibits')
@@ -19,8 +18,8 @@ export class Exhibit {
   @Column({ type: 'enum', enum: ExhibitCollection })
   collection!: ExhibitCollection;
 
-  @Column({ type: 'enum', enum: ExhibitionLocation })
-  location!: ExhibitionLocation;
+  @Column({ type: 'enum', enum: ExhibitLocation })
+  location!: ExhibitLocation;
 
   @Column()
   imageUrl!: string;
