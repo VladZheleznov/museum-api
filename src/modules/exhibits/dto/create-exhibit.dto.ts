@@ -1,5 +1,5 @@
 import { Transform } from 'class-transformer';
-import { IsEnum, IsOptional, IsString } from 'class-validator';
+import { IsDateString, IsEnum, IsOptional, IsString } from 'class-validator';
 import { ExhibitCollection, ExhibitLocation } from 'src/common/enums/exhibit.enum';
 
 export class CreateExhibitDto {
@@ -23,6 +23,6 @@ export class CreateExhibitDto {
   @IsString()
   imageUrl!: string;
 
-  @IsString()
+  @IsDateString()
   dateCreated!: string;
 }

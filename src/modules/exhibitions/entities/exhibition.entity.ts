@@ -25,6 +25,6 @@ export class Exhibition {
   @Column({ type: 'date', nullable: true })
   endDate!: string | null;
 
-  @OneToMany(() => Ticket, (ticket) => ticket.exhibition)
-  tickets!: Ticket[];
+  // @OneToMany(() => Ticket, (ticket) => ticket.exhibition)
+  // tickets!: Ticket[];
 }
