@@ -7,6 +7,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { APP_FILTER } from '@nestjs/core';
 import { GlobalExceptionFilter } from './common/filters/global-exception.filter';
 import { UsersModule } from './modules/users/users.module';
+import { AuthController } from './modules/auth/auth.controller';
+import { AuthModule } from './modules/auth/auth.module';
 
 @Module({
   imports: [
@@ -20,6 +22,7 @@ import { UsersModule } from './modules/users/users.module';
       useFactory: (configService: ConfigService) => configService.getOrThrow('database'),
     }),
     UsersModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [

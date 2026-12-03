@@ -18,8 +18,8 @@ export class Ticket {
   @Column({ type: 'enum', enum: TicketStatus })
   status!: TicketStatus;
 
-  @ManyToOne(() => User, (user) => user.tickets, { onDelete: 'CASCADE' })
-  user!: User;
+  // @ManyToOne(() => User, (user) => user.tickets, { onDelete: 'CASCADE' })
+  // user!: User;
 
   @ManyToOne(() => Exhibition, (exhibition) => exhibition.tickets, {
     nullable: true,

@@ -8,16 +8,19 @@ import {
   Delete,
   UseGuards,
   ParseUUIDPipe,
+  HttpStatus,
+  HttpCode,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { RolesGuard } from '../auth/roles/roles.guard';
+import { RolesGuard } from '../auth/guards/roles/roles.guard';
 import { Roles } from 'src/common/decorators/user-roles.decorator';
 import { UserRole } from 'src/common/enums/user-role.enum';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('users')
-@UseGuards(RolesGuard)
+@UseGuards(AuthGuard('jwt'), RolesGuard)
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
@@ -47,6 +50,7 @@ export class UsersController {
 
   @Delete(':id')
   @Roles([UserRole.ADMIN])
+  @HttpCode(HttpStatus.NO_CONTENT)
   remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.usersService.remove(id);
   }
