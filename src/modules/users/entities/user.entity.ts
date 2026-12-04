@@ -21,8 +21,8 @@ export class User {
   @Column({ type: 'enum', enum: UserRole, default: UserRole.VISITOR })
   role!: UserRole;
 
-  // @OneToMany(() => Ticket, (ticket) => ticket.user)
-  // tickets!: Ticket[];
+  @OneToMany(() => Ticket, (ticket) => ticket.user)
+  tickets!: Ticket[];
 
   // @OneToMany(() => Review, (review) => review.user)
   // reviews!: Review[];

@@ -28,7 +28,7 @@ export class Review {
   // @ManyToOne(() => User, (user) => user.reviews, { onDelete: 'CASCADE' })
   // user!: User;
 
-  @OneToOne(() => Ticket, (ticket) => ticket.review, { onDelete: 'CASCADE' })
-  @JoinColumn()
-  ticket!: Ticket;
+  // @OneToOne(() => Ticket, (ticket) => ticket.review, { onDelete: 'CASCADE' })
+  // @JoinColumn()
+  // ticket!: Ticket;
 }
