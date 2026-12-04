@@ -1,4 +1,7 @@
-import { PartialType } from '@nestjs/swagger';
-import { CreateTicketDto } from './create-ticket.dto';
+import { IsEnum } from 'class-validator';
+import { TicketStatus } from 'src/common/enums/ticket.enum';
 
-export class UpdateTicketDto extends PartialType(CreateTicketDto) {}
+export class UpdateTicketDto {
+  @IsEnum(TicketStatus)
+  status!: TicketStatus;
+}

@@ -13,6 +13,6 @@ export const getBaseDbConfig = () => ({
 export default registerAs('database', (): TypeOrmModuleOptions => ({
   ...getBaseDbConfig(),
   autoLoadEntities: true,
-  synchronize: false,
+  synchronize: true,
   logging: process.env.NODE_ENV === 'development',
 }));
