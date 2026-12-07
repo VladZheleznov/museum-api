@@ -14,6 +14,30 @@ export class UsersService {
     private readonly usersRepository: Repository<User>,
   ) {}
 
+  async onModuleInit() {
+    await this.seedSuperuser();
+  }
+
+  private async seedSuperuser() {
+    const email = process.env.SUPERUSER_EMAIL?.toLowerCase().trim();
+    const password = process.env.SUPERUSER_PASSWORD;
+
+    if (!email || !password) return;
+
+    const existing = await this.usersRepository.findOne({ where: { email } });
+    if (existing) return;
+
+    const passwordHash = await bcrypt.hash(password, 10);
+    const superuser = this.usersRepository.create({
+      email,
+      username: UserRole.ADMIN,
+      passwordHash,
+      role: UserRole.ADMIN,
+    });
+
+    await this.usersRepository.save(superuser);
+  }
+
   async create(createUserDto: CreateUserDto): Promise<User> {
     const email = createUserDto.email.toLowerCase().trim();
     const existingByEmail = await this.usersRepository.findOneBy({ email });
