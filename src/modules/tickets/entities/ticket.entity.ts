@@ -3,7 +3,6 @@ import { Exhibition } from 'src/modules/exhibitions/entities/exhibition.entity';
 import { Review } from 'src/modules/reviews/entities/review.entity';
 import { User } from 'src/modules/users/entities/user.entity';
 import { Column, Entity, JoinColumn, ManyToOne, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
-import { UUID } from 'typeorm/driver/mongodb/bson.typings.js';
 
 @Entity('tickets')
 export class Ticket {
@@ -32,6 +31,6 @@ export class Ticket {
   @JoinColumn({ name: 'exhibitionId' })
   exhibition!: Exhibition | null;
 
-  // @OneToOne(() => Review, (review) => review.ticket)
-  // review!: Review | null;
+  @OneToOne(() => Review, (review) => review.ticket)
+  review!: Review | null;
 }

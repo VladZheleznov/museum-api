@@ -25,10 +25,10 @@ export class Review {
   @Column({ type: 'timestamptz' })
   createdAt!: Date;
 
-  // @ManyToOne(() => User, (user) => user.reviews, { onDelete: 'CASCADE' })
-  // user!: User;
+  @ManyToOne(() => User, (user) => user.reviews, { onDelete: 'CASCADE' })
+  user!: User;
 
-  // @OneToOne(() => Ticket, (ticket) => ticket.review, { onDelete: 'CASCADE' })
-  // @JoinColumn()
-  // ticket!: Ticket;
+  @OneToOne(() => Ticket, (ticket) => ticket.review, { onDelete: 'CASCADE' })
+  @JoinColumn()
+  ticket!: Ticket;
 }
