@@ -11,6 +11,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { ExhibitsModule } from './modules/exhibits/exhibits.module';
 import { ExhibitionsModule } from './modules/exhibitions/exhibitions.module';
 import { TicketsModule } from './modules/tickets/tickets.module';
+import { ReviewsModule } from './modules/reviews/reviews.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { TicketsModule } from './modules/tickets/tickets.module';
     ExhibitsModule,
     ExhibitionsModule,
     TicketsModule,
+    ReviewsModule,
   ],
   controllers: [AppController],
   providers: [

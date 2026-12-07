@@ -24,8 +24,8 @@ export class User {
   @OneToMany(() => Ticket, (ticket) => ticket.user)
   tickets!: Ticket[];
 
-  // @OneToMany(() => Review, (review) => review.user)
-  // reviews!: Review[];
+  @OneToMany(() => Review, (review) => review.user)
+  reviews!: Review[];
 
   @OneToMany(() => RefreshToken, (refreshToken) => refreshToken.user)
   refreshTokens!: RefreshToken[];
