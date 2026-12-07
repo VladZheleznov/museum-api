@@ -19,7 +19,6 @@ import { Roles } from 'src/common/decorators/user-roles.decorator';
 import { UserRole } from 'src/common/enums/user-role.enum';
 import { AuthGuard } from '@nestjs/passport';
 import {
-  ApiBadRequestResponse,
   ApiBearerAuth,
   ApiConflictResponse,
   ApiCreatedResponse,

@@ -20,7 +20,6 @@ import { type ActiveUserPayload, CurrentUser } from 'src/common/decorators/curre
 import { QueryTicketDto } from './dto/query-ticket.dto';
 import {
   ApiBearerAuth,
-  ApiConflictResponse,
   ApiCreatedResponse,
   ApiForbiddenResponse,
   ApiNotFoundResponse,
